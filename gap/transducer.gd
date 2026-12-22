@@ -46,7 +46,7 @@ DeclareRepresentation("IsOneSidedShiftIsomorphism", IsComponentObjectRep and
 #!@Chapter Transducers and isomorphisms
 
 #!@Section UDAF
-#! In this section we descible methods for working with UDAF 
+#! In this section we describe methods for working with UDAF 
 #! transducers and UDAF isomorphisms as described in the paper 
 #! (https://arxiv.org/abs/2112.13359). Note that many of the functions here
 #! are only implemented for UDAF digraphs for the reasons discussed in the paper.
@@ -135,7 +135,7 @@ DeclareOperation("UDAFIsomorphism", [IsShiftIsomorphism]);
 #! UDAF isomorphism.
 #!
 #! The output is the corresponding UDAF transducer, where the alphabet of
-#! size n is replaces with the digraph with one vertex and n edges.
+#! size n is replaced with the digraph with one vertex and n edges.
 #! <Example> 
 #!gap> T := ResizeZeroStringiGNSTransducer(3, 1, 2);;
 #!gap> U := UDAFTransducer(T);
@@ -190,7 +190,7 @@ DeclareOperation("ComposeUDAFTransducers", [IsUDAFTransducer,
 #! @Returns an UDAF transducer
 #! @Description
 #! An UDAF transducer is called minimal if its domain is a one-sided folding,
-#! its codomain is an UDAF folding without complete responce, and no two states
+#! its codomain is an UDAF folding without complete response, and no two states
 #! have both the same domain image and the same codomain image.
 #!
 #! The operation returns a minimal UDAF transducer which induces the same UDAF
@@ -219,7 +219,7 @@ DeclareOperation("MinimalUDAFTransducer", [IsUDAFTransducer]);
 #! @Returns true or false
 #! @Description
 #! An UDAF transducer is called minimal if its domain is a one-sided folding,
-#! its codomain is an UDAF folding with complete responce, and no two states
+#! its codomain is an UDAF folding with complete response, and no two states
 #! have both the same domain image and the same codomain image. 
 #!
 #! The attribute returns true if and only if the given transducer is minimal.
@@ -257,8 +257,8 @@ DeclareSynonymAttr("IsMinimal", IsMinimalUDAFTransducer);
 #! which converts one into the other 
 #!
 #! Here T1, T2 are UDAF transducers and L1, L2 are lists with one entry for each
-#! state of T1 and T2 respectievly. These are intended to be thought of as labels
-#! for the states of the transdcuers.
+#! state of T1 and T2 respectively. These are intended to be thought of as labels
+#! for the states of the transducers.
 #!
 #! The attribute returns true if and only if there is an isomorphism from <A>T1</A>
 #! to <A>T2</A> which preserves the given labels. 
@@ -444,7 +444,7 @@ DeclareOperation("IdentityUDAFTransducer", [IsDigraph]);
 #! @Description
 #! It is assumed that the domain folding of <A>T</A> is deterministic.
 #! The operation returns the transducer obtained from <A>T</A> by quotienting the
-#! the underlying digraph of <A>T</A> as much as possible such that the UDAF
+#! underlying digraph of <A>T</A> as much as possible such that the UDAF
 #! foldings of <A>T</A> are still well defined.
 #!
 #! The operation also returns the list of equivalence classes of vertices of the
@@ -529,15 +529,15 @@ DeclareOperation("\^", [IsUDAFIsomorphism, IsUDAFIsomorphism]);
 #! In this section we describe methods for working with isomorphisms
 #! between subshifts of finite type. If D is a finite digraph, then the 
 #! corresponding shift space is defined to be the topological space of biinfinite
-#! edge walks throught D with the product topology. We call such a space a shift
+#! edge walks through D with the product topology. We call such a space a shift
 #! space. We call the dynamical system consisting of this space and the homomorphism
 #! defined by shifting the indexing of a walk by one, a subshift of finite type.
 #! If f is any isomorphism between the subshifts of finite type corresponding to 
 #! two digraphs A and B, then one can find a third digraph C and a pair of two-sided
-#! f1:C->A and f2:C->B such that f is equal to the composit of the inverse of the
+#! f1:C->A and f2:C->B such that f is equal to the composite of the inverse of the
 #! homeomorphism induced by f1 with the homeomorphism induced by f2. 
 #! This is how shift isomorphisms are handled in this package.
-#! Many of the functions in this section use UDAF transducers as a base and hense
+#! Many of the functions in this section use UDAF transducers as a base and hence
 #! require the given digraphs to be UDAF digraphs.
 
 #! @Arguments T
@@ -697,7 +697,7 @@ DeclareOperation("\^", [IsShiftIsomorphism, IsShiftIsomorphism]);
 #! @Arguments n
 #! @Returns a shift isomorphism
 #! @Description
-#! Returns the identity shift isomorphism on for the shift space of the digraph
+#! Returns the identity shift isomorphism for the shift space of the digraph
 #! with one vertex and <A>n</A> edges (for <A>n</A> at least 2).
 #! <Example> 
 #!gap> IdentityShiftIsomorphism(2);
@@ -773,10 +773,10 @@ DeclareOperation("\^", [IsShiftIsomorphism, IsInt]);
 #! (and reindexing the remaining edges) a one-sided subshift of finite type.
 #! If f is any isomorphism between the one-sided subshifts of finite type corresponding to 
 #! two digraphs A and B, then one can find a third digraph C and a pair of one-sided foldings
-#! f1:C->A and f2:C->B such that f is equal to the composit of the inverse of the
+#! f1:C->A and f2:C->B such that f is equal to the composite of the inverse of the
 #! homeomorphism induced by f1 with the homeomorphism induced by f2. 
 #! This is how one-sided shift isomorphisms are handled in this package.
-#! Many of the functions in this section use UDAF transducers as a base and hense
+#! Many of the functions in this section use UDAF transducers as a base and hence
 #! require the given digraphs to be UDAF digraphs.
 
 #! @Arguments T
@@ -965,7 +965,7 @@ DeclareOperation("\^", [IsOneSidedShiftIsomorphism, IsInt]);
 #! @Description
 #! It is required that the given isomorphism have the same domain and codomain digraph.
 #! Returns a list of one-sided shift isomorphisms of finite order whose composite
-#! is the given isomorphism <A>T</A>. This is done via an slight generalisation
+#! is the given isomorphism <A>T</A>. This is done via a slight generalisation
 #! of the algorithm presented in https://arxiv.org/abs/2004.08478v4by.
 #! <Example> 
 #!gap> f := WalkHomomorphism(Digraph([ [ 6, 3 ], [ 5, 3 ], [ 2, 1 ], [ 5, 3 ], 
@@ -1001,10 +1001,10 @@ DeclareSynonymAttr("FiniteOrderDecomposition", OneSidedTorsionDecomposition);
 #! @Arguments D
 #! @Returns a one-sided shift isomorphism
 #! @Description
-#! Returns a random one-sided isomorphism with <A>D</A> as it's domain and codomain
+#! Returns a random one-sided isomorphism with <A>D</A> as its domain and codomain
 #!  digraph.
 #!
-#! Warning this commant is currently very slow even on rather small examples.
+#! Warning this command is currently very slow even on rather small examples.
 #! <Example> 
 #!gap> RandomOneSidedAut(Digraph([[1, 1, 1]]));
 #! &lt;one sided shift isomorphism whose domain digraph has 
@@ -1044,12 +1044,12 @@ DeclareOperation("RandomOneSidedAut", [IsDigraph]);
 #!  <A>AlphSize</A> is assumed to be an integer which is at least 2. <A>History</A> is assumed
 #!  to be a non-negative integer. <A>BlockMap</A> is a function which assigns each word
 #!  over the alphabet [0, 1, ..., <A>AlphSize</A> - 1] of length <A>History</A> + 1
-#!  another word over the same alphbet.
+#!  another word over the same alphabet.
 #!
 #!  The output object is an aaa (https://github.com/gap-packages/aaa) transducer
 #!  whose input and output alphabets have <A>AlphSize</A> letters. There is a
-#!  state for each word of length <A>History</A> in the alphbet. Transitions are
-#!  done as is DeBruijin graphs, that is a letter a is read from a state w by 
+#!  state for each word of length <A>History</A> in the alphabet. Transitions are
+#!  done as in DeBruijn graphs, that is a letter a is read from a state w by 
 #!  transitioning to the state which is a suffix of the word wa. In this case
 #!  the word wrtten that the word objetain by applying the function <A>BlockMap</A>
 #!  to wa.
@@ -1066,8 +1066,8 @@ DeclareOperation("BlockCodeGNSTransducer", [IsPosInt, IsInt, IsFunction]);
 #! @Description
 #!  The output object is an aaa (https://github.com/gap-packages/aaa) transducer
 #!  whose input and output alphabets have <A>AlphSize</A> letters. There is a
-#!  state for each word of length <A>History</A> in the alphbet. Transitions are
-#!  done as is DeBruijin graphs, that is a letter a is read from a state w by 
+#!  state for each word of length <A>History</A> in the alphabet. Transitions are
+#!  done as in DeBruijn graphs, that is a letter a is read from a state w by 
 #!  transitioning to the state which is a suffix of the word wa.
 #!  The write function is the identity function.
 #! <Example> 
@@ -1101,7 +1101,7 @@ DeclareOperation("ResizeZeroStringGNSTransducer", [IsPosInt, IsPosInt, IsPosInt]
 #! @Arguments T
 #! @Returns true or false
 #! @Description
-#!  We say that a GNS trasducer T is Lipschitz if for each state of T defines a 
+#!  We say that a GNS transducer T is Lipschitz if each state of T defines a 
 #!  well-defined function from the set of forwards infinite words in the domain 
 #!  alphabet to the set of infinite words, and these maps are all Lipschitz 
 #!  continuous.
@@ -1148,7 +1148,7 @@ DeclareOperation("IsLipschitzGNSTransducer", [IsGNSTransducer]);
 #!  If T is a synchronizing transducer, then we define the core of T to be the
 #!  smallest non-empty transducer obtainable from T by removing states from T.
 #!
-#!  The Operation takes as input an synchronizing transducer and returns its Core
+#!  The Operation takes as input a synchronizing transducer and returns its Core
 #! <Example>
 #!gap> T := GNSTransducer(2, 2, [[2, 3], [3, 4], [3, 2], [3, 4]],
 #!> [[[1], [1, 0, 1]], [[1], []], [[1], [0, 1]], [[1], [0]]]);;
