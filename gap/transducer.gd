@@ -966,7 +966,7 @@ DeclareOperation("\^", [IsOneSidedShiftIsomorphism, IsInt]);
 #! It is required that the given isomorphism have the same domain and codomain digraph.
 #! Returns a list of one-sided shift isomorphisms of finite order whose composite
 #! is the given isomorphism <A>T</A>. This is done via a slight generalisation
-#! of the algorithm presented in https://arxiv.org/abs/2004.08478v4by.
+#! of the algorithm presented in https://arxiv.org/abs/2004.08478v4.
 #! <Example> 
 #!gap> f := WalkHomomorphism(Digraph([ [ 6, 3 ], [ 5, 3 ], [ 2, 1 ], [ 5, 3 ], 
 #!> [ 1, 2 ], [ 1, 4 ] ]), Digraph([ [ 2, 2 ], [ 1, 1 ] ]), [ 2, 2, 1, 2, 1, 1 ], 
