@@ -22,7 +22,7 @@ AutoDoc := rec(
       """
       The &autshift; package is a &GAP; package containing methods for
       transducers that can be used to represent isomorphisms between subshifts
-      of finite type and related objects. It implements the some of processes
+      of finite type and related objects. It implements some of the processes
       described in the papers <URL>https://arxiv.org/abs/2004.08478</URL> and
       <URL>https://arxiv.org/abs/2112.13359</URL> and builds on the &GAP;
       package <URL Text="aaa">https://github.com/gap-packages/aaa</URL>.
@@ -74,8 +74,8 @@ AbstractHTML :=
       """
       The <span class="pkgname">autshift</span> package is a GAP package containing methods for
       transducers that can be used to represent isomorphisms between
-      subshifts of finite type and related objects. It implements the
-      some of processes described in the papers
+      subshifts of finite type and related objects. It implements
+      some of the processes described in the papers
       <a href="https://arxiv.org/abs/2004.08478">https://arxiv.org/abs/2004.08478</a> and
       <a href="https://arxiv.org/abs/2112.13359">https://arxiv.org/abs/2112.13359</a> and
       builds on the GAP package <a href="https://github.com/gap-packages/aaa">aaa</a>.

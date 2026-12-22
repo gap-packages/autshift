@@ -21,7 +21,7 @@ DeclareGlobalFunction("AutshiftMakeDoc");
 #!  Given a walk homomorphism, this operation returns a dot string for creating
 #!  an image of the walk homomorphism. The vertices of the domain digraph are 
 #!  marked by the letter D and the vertices of the codomain digraph are marked by
-#!  by the letter C.
+#!  the letter C.
 DeclareOperation("DotWalkHomomorphism", [IsWalkHomomorphism]);
 
 #! @Arguments T
@@ -59,19 +59,19 @@ DeclareOperation("Draw", [IsWalkHomomorphism]);
 #! @Arguments T
 #! @Returns 
 #! @Description
-#!  Given a shift isomorphim, this operation creates
+#!  Given a shift isomorphism, this operation creates
 #!  an image of a transducer defining the isomorphism. The UDAF transducer 
-#!  chosen is a minimal UDAF transducer with the annotaion needed to define the 
+#!  chosen is a minimal UDAF transducer with the annotation needed to define the 
 #!  isomorphism. The vertices of the domain digraph are marked by the letter D,
 #!  the vertices of the codomain digraph are marked by the letter C, and the 
-#!  vertices of the underlying digraph of the transducer are lebelled in accordance
+#!  vertices of the underlying digraph of the transducer are labelled in accordance
 #!  with the annotation.
 DeclareOperation("Draw", [IsShiftIsomorphism]);
 
 #! @Arguments T
 #! @Returns
 #! @Description
-#!  Given a shift isomorphim, this operation creates
+#!  Given a shift isomorphism, this operation creates
 #!  an image of a transducer defining the isomorphism. Both foldings of the 
 #!  transducer will be synchronous two-sided foldings. The vertices of the domain
 #!  digraph are marked by the letter D, the vertices of the codomain digraph are 
@@ -82,7 +82,7 @@ DeclareOperation("DrawSynchronous", [IsShiftIsomorphism]);
 #! @Arguments T
 #! @Returns
 #! @Description
-#!  Given a one-sided shift isomorphim, this operation creates
+#!  Given a one-sided shift isomorphism, this operation creates
 #!  an image of a transducer defining the isomorphism. Both foldings of the 
 #!  transducer will be synchronous one-sided foldings. The vertices of the domain
 #!  digraph are marked by the letter D, the vertices of the codomain digraph are 

@@ -34,7 +34,7 @@ DeclareRepresentation("IsWalkHomomorphism", IsComponentObjectRep and
 #! function from the vertex set of A to the vertex set of B, and a function from
 #! the edge sets of A to the set of finite walks in B. These functions must be compatible
 #! in the sense that an edge between two vertices must be mapped to a walk between
-#! the images of those vertices. A walk homomorphism is to be thought of a 
+#! the images of those vertices. A walk homomorphism is to be thought of as a 
 #! generalisation of a digraph homomorphism (in the sense that a walk homomorphism
 #! which maps all edges to walks of length one is equivalent to a digraph homomorphism).
 
@@ -42,7 +42,7 @@ DeclareRepresentation("IsWalkHomomorphism", IsComponentObjectRep and
 #! @Returns a walk homomorphism
 #! @Description
 #!  Creates an object called a walk homomorphism. A walk homomorphism is 
-#!  is a generalisation of a digraph homomorphism which allows mapping edges
+#!  a generalisation of a digraph homomorphism which allows mapping edges
 #!  to finite walks.
 #!
 #!  <A>Dom</A> and <A>CoDom</A> are both digraphs (https://www.gap-system.org/Packages/digraphs.html)
@@ -66,13 +66,13 @@ DeclareOperation("WalkHomomorphism", [IsDigraph, IsDigraph, IsDenseList, IsDense
 #!  homomorphism from D2 to D3, then the composite of <A>A</A> and <B>B</B> is
 #!  a walk homomorphism from D1 to D3. The vertex map is the composite of
 #!  the vertex maps of <A>A</A> and <A>B</A>. The edge map maps an edge
-#!  e to the walk obtained by applying <A>A</A> to e, and concatening the walks
+#!  e to the walk obtained by applying <A>A</A> to e, and concatenating the walks
 #!  obtained by applying <A>B</A> to the edges in this walk.
 #!
 #!  This operation returns the composite of <A>A</A> and <A>B</A> if they are
 #!  composable and returns fail otherwise.
 #!
-#!  This operation and also be called using *.
+#!  This operation can also be called using *.
 #! <Example> 
 #!gap> I1 := IdentityWalkHomomorphism(Digraph([[1, 1, 1]]));
 #!&lt;walk homomorphism from a digraph with 3 edges to a digraph with 3 edges.>
@@ -108,7 +108,7 @@ DeclareOperation("\*", [IsWalkHomomorphism, IsWalkHomomorphism]);
 #! @Returns a walk homomorphisms
 #! @Description
 #!  Returns the walk homomorphism from <A>D</A> to <A>D</A> which maps each edge
-#!  to the walk of length 1 containing it, and fixing all vertices.
+#!  to the walk of length 1 containing it, and fixes all vertices.
 #!
 #! <Example> 
 #!gap> H := IdentityWalkHomomorphism(Digraph([[2], [1, 2]]));
@@ -170,7 +170,7 @@ DeclareOperation("WalkHomomorphismVertexImageAutomaton", [IsWalkHomomorphism, Is
 #! @Arguments W 
 #! @Returns a walk homomorphism
 #! @Description
-#!  This returns an walk homomorphism W2 such that each vertex in the domain of W
+#!  This returns a walk homomorphism W2 such that each vertex in the domain of W
 #!  has the same image as the corresponding vertex of the domain of W2.
 #!  W2 has the additional properties that each edge is mapped to a walk of
 #!  length one, and no two edges with the same start vertex are mapped
@@ -204,7 +204,7 @@ DeclareOperation("PowerSetWalkHomomorphism", [IsWalkHomomorphism]);
 #! @Arguments W 
 #! @Returns a walk homomorphism and a list of integers
 #! @Description
-#!  This returns an walk homomorphism W2 and a list of vertices of W2.
+#!  This returns a walk homomorphism W2 and a list of vertices of W2.
 #!  This list of vertices has an entry for each vertex in the domain of W, and 
 #!  assigns each vertex a vertex in the domain of W2 with the same image.
 #!
@@ -212,8 +212,8 @@ DeclareOperation("PowerSetWalkHomomorphism", [IsWalkHomomorphism]);
 #!  that each edge is mapped to a walk of length one, and no two edges with the
 #!  same start vertex are mapped to the same walk of length 1. 
 #!
-#!  W2 now has the additional property that no to vertices in the domain of W2
-#!  have the same image (hense the need for the vertex list).
+#!  W2 now has the additional property that no two vertices in the domain of W2
+#!  have the same image (hence the need for the vertex list).
 #!
 #!  Here by "image of the vertex" we mean the set of finite prefixes of walks in 
 #!  the codomain of <A>W</A> which can be obtained by applying <A>W</A> to 
@@ -237,16 +237,16 @@ DeclareAttribute("ImageFinderWalkHomomorphism", IsWalkHomomorphism);
 #! @Description
 #!  The Dual digraph of a digraph is the digraph obtained by "reversing the arrows".
 #!  That is replacing each edge with a new edge which starts where the previous one
-#!  ended and ends where the previous one started. Note that this completely reoders
+#!  ended and ends where the previous one started. Note that this completely reorders
 #!  the edges.
 #!
-#!  If one applies this process to the domain and codomain of a walk homomorhism 
-#!  one naturally obtains a new walk homomorphism called its dual walk homomrphism.
+#!  If one applies this process to the domain and codomain of a walk homomorphism 
+#!  one naturally obtains a new walk homomorphism called its dual walk homomorphism.
 #!  This Attribute returns a dual of <A>W</A>.
 #!
-#!  The dual while unique up to "isomorphism" is not unique due to the arbitary
-#!  decisions made when reordering certain edges. So there is no guarentee that
-#!  the this atribute will undo itself.
+#!  The dual while unique up to "isomorphism" is not unique due to the arbitrary
+#!  decisions made when reordering certain edges. So there is no guarantee that
+#!  this attribute will undo itself.
 #!
 #! <Example> 
 #!gap> L12 := LineDigraphWalkHomomorphism(Digraph([[1, 1]]), 1, 2);
@@ -279,7 +279,7 @@ DeclareAttribute("DualWalkHomomorphism", IsWalkHomomorphism);
 #!  returns a list of cones whose union is the image of v, if not then the operation
 #!  returns fail. A cone is given as a pair, whose first entry is the edge walk
 #!  shared by the elements of the cone, and whose second entry is the vertex at
-#!  the end of the edge walk (thus we can distingish between empty walks at 
+#!  the end of the edge walk (thus we can distinguish between empty walks at 
 #!  different vertices).
 #!  In the event that there are multiple finite walks defining a cone, the shortest
 #!  one is given.
@@ -314,7 +314,7 @@ DeclareAttribute("ImagesAsUnionsOfCones", IsWalkHomomorphism);
 #! @Arguments W
 #! @Returns a walk homomorphism
 #! @Description
-#!  A walk homomorphism is called trimmed if every vertex (and hense edge) of its
+#!  A walk homomorphism is called trimmed if every vertex (and hence edge) of its
 #!  domain is involved in a biinfinite walk.
 #!
 #!  This Operation returns the walk homomorphism obtained from W by restricting 
@@ -336,9 +336,9 @@ DeclareOperation("TrimWalkHomomorphism", [IsWalkHomomorphism]);
 #! @Description
 #!  This attribute is primarily intended to be used with UDAF foldings. If W
 #!  is an UDAF folding in which the image of every vertex of can be expressed
-#!  as a union of cones, this attribute returns the longest of length of a 
+#!  as a union of cones, this attribute returns the longest length of a 
 #!  finite walk required to define these cones. if W is not of this type then
-#!  the attribute return fail, and if all vertices have empty image, then the
+#!  the attribute returns fail, and if all vertices have empty image, then the
 #!  attribute returns -1.
 #!
 #!  A "cone" for a digraph is a set of infinite forwards walks in the digraph which is equal to
@@ -379,9 +379,9 @@ DeclareAttribute("MaxFutureConeDepth", IsWalkHomomorphism);
 #! @Description
 #!  This attribute is primarily intended to be used with UDAF foldings. If W
 #!  is an UDAF folding in which the backwards image of every vertex of can be expressed
-#!  as a union of backwards cones, this attribute returns the longest of length of a 
+#!  as a union of backwards cones, this attribute returns the longest length of a 
 #!  finite walk required to define these cones. if W is not of this type then
-#!  the attribute return fail, and if all vertices have empty backwards image, then the
+#!  the attribute returns fail, and if all vertices have empty backwards image, then the
 #!  attribute returns -1.
 #!
 #!  A "backwards cone" for a digraph is a set of infinite backwards walks in the digraph which is equal to
@@ -422,12 +422,12 @@ DeclareAttribute("MaxHistoryConeDepth", IsWalkHomomorphism);
 #! @Returns true or false
 #! @Description
 #!  We say that a walk homomorphism <A>W</A> is deterministic if and only if for all
-#!  vertices v in the domain of <A>W</A>, <A>W</A> mapps the set of edges starting with
+#!  vertices v in the domain of <A>W</A>, <A>W</A> maps the set of edges starting with
 #!  v bijectively to the set of edges in the codomain of <A>W</A> which begin with the
 #!  vertex which <A>W</A> maps v to.
 #!
 #!  In particular, deterministic walk homomorphisms are always synchronous. 
-#!  The name deteministic comes from the observation that a walk homomorphism to
+#!  The name deterministic comes from the observation that a walk homomorphism to
 #!  the one vertex, n-edge digraph is deterministic if and only if the corresponding
 #!  automaton is.
 #!
@@ -452,8 +452,8 @@ DeclareAttribute("IsDeterministicWalkHomomorphism", IsWalkHomomorphism);
 #! @Arguments W
 #! @Returns A list
 #! @Description
-#!  We say that a walk homomorphism <A>W</A> has incomplete responce if there is a
-#!  vertex in its domain such that all edges originating at the vertec are mapped
+#!  We say that a walk homomorphism <A>W</A> has incomplete response if there is a
+#!  vertex in its domain such that all edges originating at the vertex are mapped
 #!  to walks with a common initial edge. This is based on the concept of the same
 #!  name from: Grigorchuk, R. I., Nekrashevych, V. V., and Sushchansky, V. I. (2000). 
 #!  Automata, dynamical systems, and groups. Trudy Matematicheskogo Instituta 
@@ -473,14 +473,14 @@ DeclareAttribute("IsDeterministicWalkHomomorphism", IsWalkHomomorphism);
 #!  The vertex map is then defined in the unique possible fashion.
 #!
 #!  The first entry of the output is the new walk homomorphism. The second
-#!  entry is the list of prefixes that where removed from the starts of the
+#!  entry is the list of prefixes that were removed from the starts of the
 #!  walks at each vertex (given as a pair consisting of the edge sequence and the
 #!  ending vertex).
 #!
 #!  This operation is useful because of the following two observations:
-#!  1. removing incomplete responce from a trimmed UDAF folding doesn't change 
+#!  1. removing incomplete response from a trimmed UDAF folding doesn't change 
 #!  the induced UDAF isomorphism.
-#!  2. If f1, f2:D1 to D2 are trimmed UDAF foldings with complete responce which 
+#!  2. If f1, f2:D1 to D2 are trimmed UDAF foldings with complete response which 
 #!  induce the same UDAF isomorphism then f1 = f2.
 #! <Example> 
 #!gap> H := IdentityWalkHomomorphism(Digraph([[2], [1, 2]]));
@@ -498,10 +498,10 @@ DeclareOperation("RemoveIncompleteResponse", [IsWalkHomomorphism]);
 #! @Returns true or false
 #! @Description
 #!  A walk homomorphism is called synchronous if it maps each edge to a walk of length 1.
-#!  Hence synchronous walk homomorphisms as essentially the same as digraph 
+#!  Hence synchronous walk homomorphisms are essentially the same as digraph 
 #!  homomorphisms.
 #!
-#!  This attribute returns true if and only if <A>W</A> is syncrhonous.
+#!  This attribute returns true if and only if <A>W</A> is synchronous.
 # <A>conv</A>.
 #! <Example> 
 #!gap> IsSynchronousWalkHomomorphism(PhitoR2Fold());
@@ -515,11 +515,11 @@ DeclareAttribute("IsSynchronousWalkHomomorphism", IsWalkHomomorphism);
 #! @Returns A list
 #! @Description
 #! This operation functions similarly to RemoveIncompleteResponse with the difference
-#! being that it assumed that the input folding is syncrhonous and incomplete
+#! being that it is assumed that the input folding is synchronous and incomplete
 #! will only be removed as much as possible which remaining synchronousness
 #! of the walk homomorphism.
 #!
-#! As a result the second ouptut instead of a list of removed prefixes simply
+#! As a result the second output instead of a list of removed prefixes simply
 #! gives an integer corresponding to the amount of incomplete remose removed
 #! from each vertex.
 #!
@@ -542,12 +542,12 @@ DeclareOperation("SynchronousRemoveIncompleteResponse", [IsWalkHomomorphism]);
 #! @Returns true or false
 #! @Description
 #! An annotation for a walk homomorphism <A>W</A> is a function A from the vertex
-#! set of the domain of <A>W</A> to the integers with the propery that for all
+#! set of the domain of <A>W</A> to the integers with the property that for all
 #! edges e in the domain of <A>W</A> from a vertex a to a vertex b, the length
 #! L of the walk <A>W</A> maps e to satisfies (b)A - (a)A + 1 = L.
 #!
 #! Annotations are useful in using walk homomorphism to define continuous maps
-#! between shift space. In particular a constant annotation is always valid for
+#! between shift spaces. In particular a constant annotation is always valid for
 #! synchronous walk homomorphisms.
 #!
 #! This attribute returns true if and only if the given walk homomorphism admits
@@ -570,12 +570,12 @@ DeclareAttribute("IsAnnotatableWalkHomomorphism", IsWalkHomomorphism);
 #! @Returns A list of integers
 #! @Description
 #! An annotation for a walk homomorphism <A>W</A> is a function A from the vertex
-#! set of the domain of <A>W</A> to the integers with the propery that for all
+#! set of the domain of <A>W</A> to the integers with the property that for all
 #! edges e in the domain of <A>W</A> from a vertex a to a vertex b, the length
 #! l of the walk <A>W</A> maps e to satisfies (b)A - (a)A + 1 = l.
 #!
 #! Annotations are useful in using walk homomorphism to define continuous maps
-#! between shift space. In particular a contstant annotation is always valid for
+#! between shift spaces. In particular a constant annotation is always valid for
 #! synchronous walk homomorphisms.
 #!
 #! If <A>>W</A> is a walk homomorphism which admits an annotation, then this
@@ -635,7 +635,7 @@ DeclareOperation("WalkHomomorphismAnnotation", [IsWalkHomomorphism]);
 #! @Arguments W
 #! @Returns a pair of walk homomorphisms
 #! @Description
-#! It is assummed that the given walk homomorphism is deterministic, the attribute 
+#! It is assumed that the given walk homomorphism is deterministic, the attribute 
 #! will return fail if this is not the case.
 #!
 #! The attribute quotients the domain digraph by the relation that two vertices v, w
@@ -668,7 +668,7 @@ DeclareAttribute("ReduceSynchronizingLength", IsWalkHomomorphism);
 #! will return fail if this is not the case.
 #!
 #! The attribute reduces the walk homomorphism as in the second output of 
-#!  ReduceSynchronizingLength. This is then repeated until the walk homorphism
+#!  ReduceSynchronizingLength. This is then repeated until the walk homomorphism
 #! can't be reduced further. The output is the resulting sequence of walk
 #! homomorphisms starting with the input and ending with the irreducible
 #! one at the end.
@@ -690,7 +690,7 @@ DeclareAttribute("SynchronizingSequence", IsWalkHomomorphism);
 #! will return fail if this is not the case.
 #!
 #! The attribute reduces the walk homomorphism as in the second output of 
-#!  ReduceSynchronizingLength. This is then repeated until the walk homorphism
+#!  ReduceSynchronizingLength. This is then repeated until the walk homomorphism
 #! can't be reduced further. The output is the resulting sequence of quotient maps
 #! from the first output of ReduceSynchronizingLength but ending with the irreducible
 #! output at the end.
@@ -799,25 +799,24 @@ DeclareOperation("PhitoR2Fold", []);
 #! @Arguments D, p, f
 #! @Returns a walk homomorphism
 #! @Description
-#!  If <A>D</A> is a digraph then one can natually contruct a new digraph from 
+#!  If <A>D</A> is a digraph then one can naturally construct a new digraph from 
 #!  <A>D</A> called its line digraph which has a vertex for each walk of length
 #!  1 and an edge for each walk of length 2 see https://en.wikipedia.org/wiki/Line_graph. 
 #!  
-#!  There are two natural digraph hommorphisms from this new digraph to the old
+#!  There are two natural digraph homomorphisms from this new digraph to the old
 #!  one. Defined by mapping each vertex to its start or end vertex in the 
-#!  origional digraph. These homomorphisms are the output of 
+#!  original digraph. These homomorphisms are the output of 
 #!  LineDigraphWalkHomomorphism(<A>D</A>, 0, 1) and LineDigraphWalkHomomorphism(<A>D</A>, 1, 0)
 #!  respectively. The idea being that the vertices in the former digraph store
 #!  one edge of future information and those in the latter store one edge of
 #!  past information.
 #!
-#!  A vertex of the domain of LineDigraphWalkHomomorphism(<A>D</A>, p, f) is
-#!  is a walk of length p + f and the vertex map sends such a vertex to the
-#!  vertex in the origional digraph which is p edges from the front and f
+#!  A vertex of the domain of LineDigraphWalkHomomorphism(<A>D</A>, p, f) is a walk of length p + f and the vertex map sends such a vertex to the
+#!  vertex in the original digraph which is p edges from the front and f
 #!  edges from the end.
 #!
 #!  This construction is nice in the sense that if a, b, c, d are positive integers
-#!  and D2 is the doman of LineDigraphWalkHomomorphism(<A>D</A>, a, b), then
+#!  and D2 is the domain of LineDigraphWalkHomomorphism(<A>D</A>, a, b), then
 #!  LineDigraphWalkHomomorphism(<A>D2</A>, c, d) * LineDigraphWalkHomomorphism(<A>D</A>, a, b)
 #!  agrees with LineDigraphWalkHomomorphism(<A>D</A>, a + c, b + d).
 #! <Example>
@@ -837,7 +836,7 @@ DeclareOperation("LineDigraphWalkHomomorphism", [IsDigraph, IsInt, IsInt]);
 #! @Returns true or false
 #! @Description
 #!  A walk homomorphism is called an UDAF folding if it induces a bijection
-#!  between the sets of shist equivalence clasees of biinfinite walks of the
+#!  between the sets of shift equivalence classes of biinfinite walks of the
 #!  domain and codomain (which we require to be UDAF digraphs).
 #! <Example>
 #!gap> IsUDAFFolding(R2toPhiFold());
@@ -876,8 +875,8 @@ DeclareAttribute("IsUDAFFolding", IsWalkHomomorphism);
 #! @Arguments W
 #! @Returns true or false
 #! @Description
-#! We say that a walk homomorphism is a one-sided folding if it is sycnhronous and
-#! itinduces a bijection beween the set of infinite backwards walks of the domain and
+#! We say that a walk homomorphism is a one-sided folding if it is synchronous and
+#! it induces a bijection between the set of infinite backwards walks of the domain and
 #! codomain digraphs.
 #!
 #! This attribute returns true if and only if the given walk homomorphism is a
@@ -919,11 +918,11 @@ DeclareAttribute("IsOneSidedFolding", IsWalkHomomorphism);
 #! @Arguments W
 #! @Returns true or false
 #! @Description
-#! It is assummed that the given walk homomorphisms are between UDAF digraphs
+#! It is assumed that the given walk homomorphisms are between UDAF digraphs
 #! and the operation will return fail if this is not the case.
 #!
-#! We say that a walk homomorphism is a two-sided folding if it is sycnhronous and
-#! itinduces a bijection beween the set of biinfinite walks of the domain and
+#! We say that a walk homomorphism is a two-sided folding if it is synchronous and
+#! it induces a bijection between the set of biinfinite walks of the domain and
 #! codomain digraphs.
 #!
 #! This attribute returns true if and only if the given walk homomorphism is a
@@ -1070,15 +1069,15 @@ DeclareAttribute("OutEdgesAtVertex", IsDigraph);
 #!  If <A>D</A> is a digraph, then we say that <A>D</A> is an UDAF digraph
 #!  if for all vertices v of <A>D</A> we have that neither the number of infinite
 #!  backwards walks ending at <A>D</A> nor the number of infinite forwards walks
-#!  begining at v is equal to 1.
+#!  beginning at v is equal to 1.
 #!
 #!  This property is to ensure that the "irrational" walks in <A>D</A> are "dense"
-#!  this property is desirable as is allows us to prove various facts about walk
+#!  this property is desirable as it allows us to prove various facts about walk
 #!  homomorphisms between these digraphs see the paper https://arxiv.org/abs/2112.13359
 #!  for more details.
 #!
 #!  Moreover some of the operations in this package will reject digraphs that are
-#!  are not UDAF digraphs as it is not known that they will work as inteded in such
+#!  not UDAF digraphs as it is not known that they will work as intended in such
 #!  cases.
 #! <Example>
 #!gap> IsUDAFDigraph(Digraph([[1, 1]]));
@@ -1109,12 +1108,12 @@ DeclareAttribute("IsUDAFDigraph", IsDigraph);
 #! @Returns a walk homomorphisms
 #! @Description
 #! If the digraph has a pair of vertices which have the same multiset of outneighbours
-#! then one can naturally form a quotient of the origional digraph by identifying
-#! only these vertices and the corresponding edges eminating from them.
+#! then one can naturally form a quotient of the original digraph by identifying
+#! only these vertices and the corresponding edges emanating from them.
 #!
 #! This operation reduces the digraph in this fashion as much as possible and
 #! returns a homomorphism from the given digraph to a digraph for which no two 
-#! vertices has the same multiset of outneighbours. The given walk homomorphism 
+#! vertices have the same multiset of outneighbours. The given walk homomorphism 
 #!is always a one-sided folding.
 #! <Example> 
 #!gap> D := Digraph([[1, 1]]);                                  
